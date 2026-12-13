@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 228" fill="none">
+ <defs>
+  <path id="nut" d="M111 15 Q115 6 122 13 Q132 25 147 32 C199 55 229 86 230 135 C231 186 186 216 120 217 C57 218 13 192 10 143 C6 93 37 54 84 34 Q102 26 111 15Z"/>
+  <clipPath id="shell"><use href="#nut"/></clipPath>
+  <radialGradient id="body" cx=".31" cy=".28" r=".75">
+   <stop stop-color="#ffcc78"/><stop offset=".22" stop-color="#e97222"/><stop offset=".44" stop-color="#ad3809"/><stop offset=".71" stop-color="#4d100b"/><stop offset=".86" stop-color="#230f23"/><stop offset="1" stop-color="#a55221"/>
+  </radialGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2=".7" y2="1">
+   <stop stop-color="#fa9340"/><stop offset=".2" stop-color="#fff8d7"/><stop offset=".35" stop-color="#fd9f50"/><stop offset=".65" stop-color="#df5812"/><stop offset=".86" stop-color="#ffb643"/><stop offset="1" stop-color="#83bfff"/>
+  </linearGradient>
+  <radialGradient id="base" cx=".37" cy=".16" r=".74">
+   <stop stop-color="#fff9d0"/><stop offset=".35" stop-color="#ffda7a"/><stop offset=".74" stop-color="#df7927"/><stop offset=".92" stop-color="#8e3616"/><stop offset="1" stop-color="#452134"/>
+  </radialGradient>
+  <linearGradient id="shine" x1=".16" y1=".12" x2=".45" y2=".8">
+   <stop stop-color="#fff"/><stop offset=".43" stop-color="#ffffee" stop-opacity=".48"/><stop offset=".97" stop-color="#fed884" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="edge"><stop stop-color="#ffe9b2"/><stop offset=".42" stop-color="#ffc09d" stop-opacity=".1"/><stop offset=".8" stop-color="#fff6c9" stop-opacity=".28"/><stop offset="1" stop-color="#ffe6a4"/></linearGradient>
+  <linearGradient id="glint" x1=".75" y1=".12" x2=".37" y2="1"><stop stop-color="#ffb064"/><stop offset=".38" stop-color="#f16620"/><stop offset=".66" stop-color="#ffbc83"/><stop offset="1" stop-color="#3678fe"/></linearGradient>
+  <filter id="blur" x="-50%" width="200%" y="-50%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+ </defs>
+ <use href="#nut" fill="url(#body)"/>
+ <g clip-path="url(#shell)">
+  <path d="M116 16 C89 43 42 63 44 166 C22 110 44 62 116 16M143 36 C205 60 235 133 193 185 C217 131 194 68 143 36" fill="#ff9e27" opacity=".6" filter="url(#blur)"/>
+  <path d="M116 13C62 60 58 129 74 155Q30 63 116 13M132 26Q200 87 164 162Q188 87 132 26" fill="url(#edge)" opacity=".45"/>
+  <path d="M120 12C147 40 210 50 225 124 C202 56 137 55 120 12" fill="#ffd67b"/>
+  <path d="M22 132C22 72 79 55 110 26 C77 53 64 82 55 118 Q46 154 22 132" fill="url(#shine)" opacity=".85"/>
+  <path d="M21 123Q24 70 89 39Q28 79 21 123" fill="white"/>
+  <path d="M87 44Q74 55 66 74" stroke="#fff5ca" stroke-width="7" stroke-linecap="round" opacity=".74" filter="url(#blur)"/>
+  <path d="M218 101Q237 160 200 185Q229 149 218 101" fill="url(#glint)"/>
+  <path d="M10 149 Q25 179 51 179 C85 192 165 200 219 156 Q199 209 95 207 Q17 205 10 149" fill="#609fff" opacity=".75" filter="url(#blur)"/>
+  <path d="M20 177 C33 155 75 148 116 148 C169 148 211 161 220 179 Q190 224 120 222 Q47 218 20 177Z" fill="url(#base)" stroke="url(#rim)" stroke-width="3"/>
+  <path d="M23 178 C40 146 168 133 218 179 C182 153 57 149 23 178" fill="#ffefbf"/>
+  <path d="M30 185 Q80 233 193 201 Q87 245 30 185" fill="#a1d6ff"/>
+  <path d="M54 173L53 178 M68 181L67 185 M82 166V169 M96 187V192 M105 172L106 175 M119 182V187 M135 168L136 173 M152 182L153 187 M167 170L169 175 M182 184L183 187" stroke="#b65c1d" stroke-linecap="round" stroke-width="3.2" opacity=".6"/>
+ </g>
+ <use href="#nut" stroke="url(#rim)" stroke-width="2.5"/>
+</svg>

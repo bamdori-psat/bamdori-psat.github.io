@@ -181,3 +181,136 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     observer.observe(element);
   });
 }
+
+// Each row remains a native, touch-scrollable list even without scripting.
+all('.carousel').forEach(section => {
+  const rail = section.querySelector('.rail');
+  const cards = [...rail.children];
+  const [previous, next] = section.querySelectorAll('[data-step]');
+  const jumps = [...section.querySelectorAll('[data-jump]')];
+  const meter = section.querySelector('.meter i');
+  const feedback = section.querySelector('[aria-live]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let stops = [], max = 0, drag, dragged = false, scheduled = false;
+  const toggle = section.querySelector('.layout-toggle');
+  const tools = section.querySelector('.slide-tools');
+  let expanded = false, saved = 0, offsets = [];
+  const left = () => Math.min(max,Math.max(0,rail.scrollLeft));
+  const update = () => {
+    scheduled = false;
+    if (expanded) return;
+    const x = left();
+    const atEnd = max - x < 2;
+    previous.disabled = x < 2;
+    next.disabled = atEnd;
+    meter.style.transform = 'scaleX(' + ((x + rail.clientWidth)/rail.scrollWidth) + ')';
+    const first = offsets.findIndex(center => center > x);
+    const last = offsets.filter(center => center < x + rail.clientWidth).length;
+    const group = (atEnd ? cards.at(-1) : cards[Math.max(0, first)]).dataset.group;
+    jumps.forEach((button, i) => button.setAttribute('aria-pressed', String(i === Number(group))));
+    if (feedback) {
+      const count = first + 1 === last ? String(last) : (first+1) + '–' + last;
+      const message = cards.length + '개 중 ' + count + '번째';
+      if (feedback.textContent !== message) feedback.textContent = message;
+    }
+  };
+  const measure = () => {
+    if (expanded) return;
+    offsets = cards.map(card => card.offsetLeft + card.offsetWidth / 2);
+    max = Math.max(0,rail.scrollWidth - rail.clientWidth);
+    stops = [...new Set(cards.map(card => Math.min(max,card.offsetLeft)))];
+    update();
+  };
+  const go = x => rail.scrollTo({left:x,behavior:reduce.matches?'instant':'smooth'});
+  const move = step => {
+    const x = left();
+    go(step > 0 ? stops.find(stop => stop > x + 2) ?? max :
+      [...stops].reverse().find(stop => stop < x - 2) ?? 0);
+  };
+  toggle?.addEventListener('click', () => {
+    if (!expanded) saved = Math.max(0, offsets.findIndex(center => center > left()));
+    expanded = !expanded;
+    const top = section.getBoundingClientRect().top;
+    const pinned = top < find('header').offsetHeight - 2;
+    section.classList.toggle('reading-all', expanded);
+    tools.hidden = expanded;
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.querySelector('span').textContent = expanded ? '접기' : '모아보기';
+    if (expanded) section.removeAttribute('aria-roledescription');
+    else section.setAttribute('aria-roledescription','슬라이드');
+    rail.tabIndex = expanded ? -1 : 0;
+    measure();
+    if (!expanded) {
+      rail.scrollLeft = Math.min(max, cards[saved]?.offsetLeft || 0);
+      update();
+    }
+    if (pinned) section.scrollIntoView({block:'start',behavior:'instant'});
+  });
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  jumps.forEach(button => button.addEventListener('click', () => {
+    go(Math.min(max, cards[Number(button.dataset.jump)].offsetLeft));
+  }));
+  rail.addEventListener('keydown', e => {
+    if (expanded || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+    e.preventDefault();
+    const card = e.target.closest('.product');
+    if (card) {
+      const i = cards.indexOf(card);
+      const idx = e.key === 'Home' ? 0 : e.key === 'End' ? cards.length-1 : i + (e.key === 'ArrowLeft'?-1:1);
+      if (cards[idx]) {
+        const links = [...cards[idx].querySelectorAll('a')];
+        const rank = [...card.querySelectorAll('a')].indexOf(e.target.closest('a'));
+        (links[Math.min(links.length-1,rank)] || links[0]).focus({preventScroll:true});
+        go(Math.min(max,cards[idx].offsetLeft));
+      }
+    } else if (e.key === 'Home' || e.key === 'End') go(e.key==='Home'?0:max);
+    else move(e.key === 'ArrowLeft' ? -1 : 1);
+  });
+  rail.addEventListener('scroll', () => {
+    if (!scheduled) { scheduled = true; requestAnimationFrame(update); }
+  }, {passive:true});
+  // Let the browser handle touch swipes, trackpads and tab navigation.
+  rail.addEventListener('dragstart', e => e.preventDefault());
+  rail.addEventListener('pointerdown', e => {
+    dragged = false;
+    if (expanded || e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = {x:e.clientX, start:left(), id:e.pointerId};
+  });
+  rail.addEventListener('pointermove', e => {
+    if (!drag || drag.id !== e.pointerId || !(e.buttons & 1)) return;
+    const dx = e.clientX - drag.x;
+    if (!dragged && Math.abs(dx) < 6) return;
+    if (!dragged) {
+      dragged = true;
+      rail.setPointerCapture(e.pointerId);
+      rail.classList.add('dragging');
+      getSelection()?.removeAllRanges();
+    }
+    rail.scrollLeft = drag.start - dx;
+  });
+  const release = e => {
+    if (!drag || drag.id !== e.pointerId) return;
+    const {start} = drag;
+    drag = null;
+    if (!dragged) return;
+    const x = left();
+    const nearest = offset => stops.reduce((a,b) => Math.abs(b-offset)<Math.abs(a-offset)?b:a);
+    let dest = nearest(x);
+    if (dest === nearest(start) && Math.abs(x-start)>40) {
+      dest = stops[stops.indexOf(dest)+Math.sign(x-start)] ?? dest;
+    }
+    rail.classList.remove('dragging');
+    go(dest);
+  };
+  rail.addEventListener('pointerup',release);
+  rail.addEventListener('pointercancel',release);
+  rail.addEventListener('lostpointercapture',release);
+  rail.addEventListener('click',e => {
+    if (dragged && e.detail) { e.preventDefault(); dragged = false; }
+  },true);
+  measure();
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(rail);
+  else window.addEventListener('resize', measure);
+});

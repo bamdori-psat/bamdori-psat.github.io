@@ -2,10 +2,9 @@
 const find = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 // psat-answer 공지의 PSAT 패스와 동일하게 휴대폰에만 모바일 주소를 사용한다.
-const passLink = find('#platforms [data-mobile-href]');
 const ua = navigator.userAgent;
-if (passLink && (/iPhone|iPod|Windows Phone/i.test(ua) || (/Android/i.test(ua) && /Mobile/i.test(ua)))) {
-  passLink.href = passLink.dataset.mobileHref;
+if (/iPhone|iPod|Windows Phone/i.test(ua) || (/Android/i.test(ua) && /Mobile/i.test(ua))) {
+  all('a[data-mobile-href]').forEach(link => { link.href = link.dataset.mobileHref; });
 }
 
 const dialog = find('#question');
@@ -90,7 +89,8 @@ const courseSheet = find('#course-sheet');
 const courseList = find('#sheet-resources');
 const courses = new Map();
 function showCourse(id) {
-  const {panel, subject, heading} = courses.get(id);
+  const {panel, subject, heading, group} = courses.get(id);
+  courseSheet.dataset.group = group;
   find('#sheet-subject').textContent = subject;
   find('#sheet-title').textContent = heading;
   for (const item of courseList.children) item.hidden = item !== panel;
@@ -106,8 +106,8 @@ if (typeof courseSheet.showModal === 'function') {
   all('.course-open').forEach(button => {
     const id = button.dataset.course;
     const tile = button.closest('.product');
-    const panel = tile.querySelector('ul');
-    courses.set(id, {panel, subject:tile.querySelector('.course-name span').textContent,
+    const panel = tile.querySelector('.course-panel');
+    courses.set(id, {panel, group:tile.dataset.group, subject:tile.querySelector('.course-name span').textContent,
       heading:tile.querySelector('h4').textContent});
     courseList.appendChild(panel);
     button.hidden = false;

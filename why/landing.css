@@ -1,5 +1,5 @@
 @font-face{font-family:Bam;src:url(text.woff2?v=0203c98c8021) format("woff2");font-weight:400 550;font-display:swap}
-@font-face{font-family:Bam;src:url(bold.woff2?v=e232ae385937) format("woff2");font-weight:551 740;font-display:swap}
+@font-face{font-family:Bam;src:url(bold.woff2?v=0319e6aa8ccc) format("woff2");font-weight:551 740;font-display:swap}
 @font-face{font-family:Bam;src:url(display.woff2) format("woff2");font-weight:741 950;font-display:swap}
 *{box-sizing:border-box;margin:0}
 :root{--blue:#1466f6;--nav:76px;--gutter:7vw;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:var(--nav)}
@@ -661,12 +661,12 @@ button,a{-webkit-tap-highlight-color:transparent}
 /* Course cards retain the resource names and platforms on the front. */
 .product{position:relative;isolation:isolate}
 #catalog-list .product{gap:13px;overflow:hidden;padding:clamp(22px,2.2vw,34px) clamp(22px,2.2vw,34px) 20px}
-.product[data-group="0"]{--subject:#b43833}
-.product[data-group="1"]{--subject:#14745a}
-.product[data-group="2"]{--subject:#2364bd}
+.product[data-group="0"],#course-sheet[data-group="0"]{--subject:#b23832;--wash:#fbeae8;--stroke:#f3d2cd}
+.product[data-group="1"],#course-sheet[data-group="1"]{--subject:#14745a;--wash:#e7f5ee;--stroke:#cfe9da}
+.product[data-group="2"],#course-sheet[data-group="2"]{--subject:#215fae;--wash:#eaf3ff;--stroke:#cfdff6}
 .course-name span,#sheet-subject{font-size:1rem;font-weight:700;color:var(--subject,#42556e);letter-spacing:-.02em}
 .course-name h4{color:#14161b;font-size:var(--subhead-size);font-weight:800;margin-top:7px;line-height:1.23;letter-spacing:-.04em}
-.course-summary{color:#484f5b;font-size:var(--copy-size);letter-spacing:-.027em;line-height:1.55;overflow-wrap:anywhere;text-wrap:pretty}
+.course-summary{color:#353c48;font-weight:700;font-size:var(--copy-size);letter-spacing:-.027em;line-height:1.55;overflow-wrap:anywhere;text-wrap:pretty}
 .covers{position:relative;width:100%;max-width:310px;aspect-ratio:1.65;margin:auto auto 0;pointer-events:none}
 .covers img{position:absolute;width:48%;border-radius:7%;top:12%;left:11%;transform:rotate(-10deg);box-shadow:0 7px 16px -5px #172a4e3d,0 1px 3px #0001}
 .covers img+img{left:41%;top:6%;transform:rotate(8deg)}
@@ -681,23 +681,70 @@ button,a{-webkit-tap-highlight-color:transparent}
 .course-open:before,#sheet-close:before{content:'';width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/100% 2.5px no-repeat,linear-gradient(currentColor,currentColor) center/2.5px 100% no-repeat}
 .course-open:after{content:'';position:absolute;inset:0;border-radius:clamp(22px,2.3vw,34px)}
 #sheet-close:before{transform:rotate(45deg)}
-#course-sheet{width:min(600px,94vw);height:fit-content;max-height:88dvh;border-radius:26px;overflow:hidden;--inset:clamp(21px,4vw,36px)}
+/* Course links use the same subject colors as the guide's learning path. */
+#course-sheet{width:min(630px,94vw);height:fit-content;max-height:90dvh;border-radius:26px;overflow:hidden;--inset:clamp(19px,4.8vw,34px)}
 .sheet-heading{display:flex;align-items:center;flex-shrink:0;gap:16px;padding:24px var(--inset) 20px;border-bottom:1px solid #e4e8ef}
 #sheet-title{font-size:clamp(1.55rem,4vw,2.1rem);letter-spacing:-.04em;margin-top:5px;line-height:1.2}
-#sheet-resources{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 var(--inset) 8px}
-.product ul,#sheet-resources ul{list-style:none;padding:0}
-.resource{position:relative;padding:14px 0 19px}
-.resource+.resource{border-top:1px solid #e2e6ed}
-.resource-head,.resource-targets{display:flex;gap:2px 12px;align-items:center;flex-wrap:wrap}
-.resource-link{min-height:44px;-webkit-user-drag:none}
-.resource-link:only-child::after{position:absolute;content:'';inset:0}
-.resource-link:focus-visible{border-radius:8px}
-.resource p{font-size:var(--copy-size);color:#4c5461;letter-spacing:-.025em;line-height:1.55;overflow-wrap:anywhere;text-wrap:pretty}
-.out-arrow{font-weight:600;font-size:1em;line-height:1;color:var(--accent)}
+#sheet-resources{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 var(--inset)}
+.course-panel{padding-block:22px 30px;text-align:left}
+.course-panel .course-subtitle{font-size:var(--detail-size);line-height:1.52;letter-spacing:-.03em;font-weight:700;color:#222833;text-wrap:pretty;overflow-wrap:anywhere;margin:0 0 24px}
+.resource-buttons{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.resource-buttons+.resource-buttons{margin-top:10px}
+.columns-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:571px){
+  .columns-4{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .columns-4 .resource-link{grid-column:span 3}
+  .columns-4 .resource-link:nth-child(n+5){grid-column:span 4}
+}
+.resource-link,.ord-island{min-height:46px;justify-content:center;align-items:center;background:var(--wash);border:1px solid var(--stroke);border-radius:14px;color:var(--subject);text-align:center;padding:11px 12px;-webkit-user-drag:none}
+.resource-link:active{filter:brightness(.95)}
+.resource-link:focus-visible{outline-offset:2px}
+.out-arrow{font-weight:600;font-size:1em;line-height:1}
+.resource-link.answer-link{background:#f4f6f9;color:#37465b;border-color:#e1e6eb}
+.ord-steps{padding:0;list-style:none}
+.ord-steps>li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0}
+.ord-steps>li:first-child{padding-top:0}
+.ord-steps>li:last-child{padding-bottom:0}
+.ord-steps>li+li{border-top:1px dashed var(--stroke)}
+.ord-num{display:grid;place-items:center;border-radius:50%;width:32px;height:32px;background:var(--wash);color:var(--subject);font-size:1rem;font-weight:700}
+.ord-items,.ord-cluster,.ord-set{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.ord-cluster{column-gap:18px}
+.ord-sets{display:grid;gap:9px}
+.set-plus{font-weight:700;color:#697581}
+.ord-steps .resource-link,.ord-island{border-radius:999px;padding:9px 16px}
+.ord-steps .ord-island{background:#fff;gap:7px;padding-left:10px}
+.ord-island.plain{display:inline-flex;font-size:clamp(1rem,1.24vw,1.14rem);font-weight:700;line-height:1.32}
+.daily-badge{background:#3d4a82;color:#fff;font-size:.63rem;line-height:1.7;letter-spacing:.055em;padding:1px 7px;border-radius:999px}
+@media(max-width:570px){
+  .columns-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .columns-4 .resource-link:last-child{grid-column:1/-1}
+  .sheet-heading{padding-block:18px 16px}
+  .course-panel{padding-block:18px 22px}
+  .course-panel .course-subtitle{margin-bottom:19px}
+  .ord-steps>li{grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 0}
+  .ord-num{width:28px;height:28px;font-size:.9rem}
+  .ord-steps .resource-link,.ord-island{padding-inline:12px}
+  .resource-buttons{gap:8px}
+  .resource-link{padding-inline:7px}
+}
+@media(max-width:390px){
+  .columns-2{grid-template-columns:minmax(0,1fr)}
+  .ord-steps .resource-link,.ord-island{padding-inline:9px}
+  .ord-set{gap:6px}
+}
+@media(max-width:570px) and (max-height:655px){
+  #course-sheet{max-height:95dvh}
+  .sheet-heading{padding-block:10px}
+  .course-panel{padding-block:12px 14px}
+  .course-panel .course-subtitle{margin-bottom:12px}
+  .ord-steps>li{padding-block:7px}
+  .ord-steps .resource-link,.ord-island{min-height:44px}
+  .ord-cluster,.ord-sets,.ord-items{gap:6px}
+}
 @media(hover:hover){
   .subject-jumps button:not([aria-pressed=true]):hover{background:#ffffffaa}
   .channel-action:hover{background:var(--ink);border-color:var(--ink);color:var(--press)}
-  .resource-link:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+  .resource-link:hover{background:var(--stroke);border-color:var(--stroke);color:var(--subject)}
   .course-open:hover,#sheet-close:hover{background:#20232c;color:white}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
@@ -725,7 +772,6 @@ button,a{-webkit-tap-highlight-color:transparent}
   .channel-actions{margin-top:auto;display:grid;grid-template-columns:auto auto;gap:6px}
   .channel-action{padding:9px 4px;font-size:clamp(.86rem,3.9vw,1rem)}
   .channel-visual{width:100%;padding:clamp(22px,6vw,30px) 6% 8%}
-  .resource-head,.resource-targets{gap:2px 8px}
   .platform-label{font-size:.82rem}
 }
 @media(max-width:360px){

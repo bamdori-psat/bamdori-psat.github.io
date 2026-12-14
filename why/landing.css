@@ -578,11 +578,14 @@ button,a{-webkit-tap-highlight-color:transparent}
 .comparison-review{--inset:clamp(24px,4vw,52px)}
 .comparison-context{padding:20px var(--inset)}
 .comparison-context blockquote{margin-top:9px;font:var(--exam-size)/1.6 var(--exam-type);letter-spacing:-.015em;word-break:normal}
-.comparison-review .compare-reading{margin-top:0;padding:clamp(26px,3vw,44px) var(--inset);background:#0a0c11;color:white;overflow-wrap:anywhere}
+.comparison-review .compare-reading{margin-top:0;padding:0 var(--inset);overflow-wrap:anywhere}
+.comparison-review .compare-reading p{color:#333946}
 .comparison-review .compare-reading h3{margin:0}
+.comparison-review .bam-reading h3{color:#155bc7}
 .comparison-review .compare-reading h3+p{margin-top:26px}
 .comparison-review .compare-reading p+p{margin-top:.8em}
-.comparison-review .compare-reading>div{min-width:0;top:0}
+.comparison-review .compare-reading>div{min-width:0;top:0;border-color:#b5bfce}
+.comparison-review .compare-reading .bam-reading{border-color:var(--blue)}
 .comparison-review .original{width:min(90%,520px)}
 .comparison-review .next-steps{padding-inline:var(--inset)}
 @media(min-width:761px) and (max-width:1000px){

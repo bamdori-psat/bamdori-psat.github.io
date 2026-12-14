@@ -3,6 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- Google Analytics 4 · 공개 사이트에서만 집계 -->
+  <script>
+    (() => {
+      if (location.origin !== 'https://bamdori-psat.github.io') return;
+      const measurementId = 'G-MWXTR1HG2N';
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', measurementId);
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      document.head.appendChild(tag);
+    })();
+  </script>
   <meta name="theme-color" content="#000000">
   <meta name="description" content="2026년 PSAT 언어논리·자료해석·상황판단 기출을 직접 풀고, 전국 1위 밤도리가 문제를 읽고 판단한 과정과 내 풀이를 비교해 보세요.">
   <title>PSAT 공부, 왜 밤도리인가? — 밤도리 PSAT</title>
@@ -181,33 +196,29 @@
               <div class="course-name"><h4>논리퀴즈</h4><span>언어논리</span></div>
               <ul>
                 <li class="resource channel-naver">
-                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="논리특강 · 밤프콘 · 언어논리 논리퀴즈" href="https://contents.premium.naver.com/psatbamdori/psat/contents/230613192440135gm" target="_blank" rel="noopener">논리특강<span aria-hidden="true" class="out-arrow">↗</span></a><a class="resource-link" aria-label="매일추론 · 밤프콘 · 언어논리 논리퀴즈" href="https://contents.premium.naver.com/psatbamdori/psat/contents?categoryId=192b533f5a1000yvf" target="_blank" rel="noopener">매일추론<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
-                  <p>강의에서 배운 추론 규칙을 매일 짧은 문제에 적용해 보세요.</p>
+                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="논리퀴즈 이론 · 밤프콘 · 언어논리 논리퀴즈" href="https://contents.premium.naver.com/psatbamdori/psat/contents?tag=%EB%85%BC%EB%A6%AC%ED%80%B4%EC%A6%88%EC%9D%B4%EB%A1%A0" target="_blank" rel="noopener">논리퀴즈 이론<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
+                  <p>명제를 읽고 조건을 정리할 때 언제 표를 쓰는지 익혀 보세요.</p>
                 </li>
                 <li class="resource channel-naver">
-                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="논리·퀴즈 모음집 · 밤프콘 · 언어논리 논리퀴즈" href="https://contents.premium.naver.com/psatbamdori/psat/contents/230613222303693wk" target="_blank" rel="noopener">논리·퀴즈 모음집<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
-                  <p>같은 소유형의 기출을 이어 풀며 어떤 조건부터 썼는지 비교하세요.</p>
+                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="논리퀴즈 모음집 · 밤프콘 · 언어논리 논리퀴즈" href="https://contents.premium.naver.com/psatbamdori/psat/contents/230613222303693wk" target="_blank" rel="noopener">논리퀴즈 모음집<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
+                  <p>같은 유형의 기출을 이어 풀며 어떤 조건부터 썼는지 비교하세요.</p>
                 </li>
-                <li class="resource channel-blog">
-                  <div class="resource-head"><span class="platform-label">블로그</span><div class="resource-targets"><a class="resource-link" aria-label="2026년 5급 13번 · 블로그 · 언어논리 논리퀴즈" href="https://psat-bamdori.tistory.com/2302" target="_blank" rel="noopener">2026년 5급 13번<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
-                  <p>도서관 채용 문제에서 어떤 정보를 표에 먼저 적었는지 확인하세요.</p>
+                <li class="resource channel-naver">
+                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="논리특강 · 밤프콘 · 언어논리 논리퀴즈" href="https://contents.premium.naver.com/psatbamdori/psat/contents/230613192440135gm" target="_blank" rel="noopener">논리특강<span aria-hidden="true" class="out-arrow">↗</span></a><a class="resource-link" aria-label="매일추론 · 밤프콘 · 언어논리 논리퀴즈" href="https://contents.premium.naver.com/psatbamdori/psat/contents?categoryId=192b533f5a1000yvf" target="_blank" rel="noopener">매일추론<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
+                  <p>논리특강에서 배운 추론 규칙을 매일추론 문제에 적용해 보세요.</p>
                 </li>
               </ul>
             </article>
             <article class="tile product" data-group="0">
-              <div class="course-name"><h4>강화약화·실험</h4><span>언어논리</span></div>
+              <div class="course-name"><h4>논증실험</h4><span>언어논리</span></div>
               <ul>
                 <li class="resource channel-naver">
-                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="강화약화 기준 · 밤프콘 · 언어논리 강화약화·실험" href="https://contents.premium.naver.com/psatbamdori/psat/contents/231029195809153gu" target="_blank" rel="noopener">강화약화 기준<span aria-hidden="true" class="out-arrow">↗</span></a><a class="resource-link" aria-label="실험 필기 · 밤프콘 · 언어논리 강화약화·실험" href="https://contents.premium.naver.com/psatbamdori/psat/contents/240113195515641tk" target="_blank" rel="noopener">실험 필기<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
-                  <p>가설을 평가하는 기준과 실험 조건을 필기로 옮기는 법을 익히세요.</p>
+                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="논증실험 이론 · 밤프콘 · 언어논리 논증실험" href="https://contents.premium.naver.com/psatbamdori/psat/contents?tag=%EB%85%BC%EC%A6%9D%EC%8B%A4%ED%97%98%EC%9D%B4%EB%A1%A0" target="_blank" rel="noopener">논증실험 이론<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
+                  <p>무엇이 가설을 강화하거나 약화하는지 살펴보고, 실험 조건을 필기로 옮기는 법을 익히세요.</p>
                 </li>
                 <li class="resource channel-naver">
-                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="논증·실험 모음집 · 밤프콘 · 언어논리 강화약화·실험" href="https://contents.premium.naver.com/psatbamdori/psat/contents/230613221854227em" target="_blank" rel="noopener">논증·실험 모음집<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
-                  <p>같은 유형을 모아 풀고, 각 선지가 가설에 미친 영향을 설명해 보세요.</p>
-                </li>
-                <li class="resource channel-blog">
-                  <div class="resource-head"><span class="platform-label">블로그</span><div class="resource-targets"><a class="resource-link" aria-label="2026년 5급 36번 · 블로그 · 언어논리 강화약화·실험" href="https://psat-bamdori.tistory.com/2325" target="_blank" rel="noopener">2026년 5급 36번<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
-                  <p>염색체 수가 ‘다르다’와 ‘더 많다’가 왜 다른 판단으로 이어질까요?</p>
+                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="논증실험 모음집 · 밤프콘 · 언어논리 논증실험" href="https://contents.premium.naver.com/psatbamdori/psat/contents/230613221854227em" target="_blank" rel="noopener">논증실험 모음집<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
+                  <p>강화약화와 실험 문제를 유형별로 풀고, 각 선지가 가설에 어떤 영향을 미치는지 설명해 보세요.</p>
                 </li>
               </ul>
             </article>
@@ -223,8 +234,8 @@
                   <p>독해 문항을 골라 밤도리가 어디서 멈추고 무엇을 예상했는지 짚어 보세요.</p>
                 </li>
                 <li class="resource channel-blog">
-                  <div class="resource-head"><span class="platform-label">블로그</span><div class="resource-targets"><a class="resource-link" aria-label="2026년 5급 5번 · 블로그 · 언어논리 독해" href="https://psat-bamdori.tistory.com/2294" target="_blank" rel="noopener">2026년 5급 5번<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
-                  <p>나바호어 지문에서 각 선지의 판단 근거가 몇 문단에 있는지 찾아보세요.</p>
+                  <div class="resource-head"><span class="platform-label">블로그</span><div class="resource-targets"><a class="resource-link" aria-label="정답·해설 모음 · 블로그 · 언어논리 독해" href="https://bamdori-psat.github.io/psat-answer/" target="_blank" rel="noopener">정답·해설 모음<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
+                  <p>시험과 연도를 고른 뒤 언어논리에서 원하는 문항의 블로그 해설을 찾으세요.</p>
                 </li>
               </ul>
             </article>
@@ -232,16 +243,12 @@
               <div class="course-name"><h4>유형별 훈련</h4><span>자료해석</span></div>
               <ul>
                 <li class="resource channel-naver">
-                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="기출모음 · 밤프콘 · 자료해석 유형별 훈련" href="https://contents.premium.naver.com/psatbamdori/psat/contents?categoryId=188b4948c8b000cwz" target="_blank" rel="noopener">기출모음<span aria-hidden="true" class="out-arrow">↗</span></a><a class="resource-link" aria-label="산포도 PDF · 밤프콘 · 자료해석 유형별 훈련" href="https://contents.premium.naver.com/psatbamdori/psat/contents/230613221344027ho" target="_blank" rel="noopener">산포도 PDF<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
-                  <p>매칭·산포도·차트 등 약한 유형을 골라 모음집에서 먼저 풀어 보세요.</p>
+                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="기출모음 · 밤프콘 · 자료해석 유형별 훈련" href="https://contents.premium.naver.com/psatbamdori/psat/contents?categoryId=188b4948c8b000cwz" target="_blank" rel="noopener">기출모음<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
+                  <p>자주 틀리거나 시간이 오래 걸리는 유형의 기출을 모아 풀어 보세요.</p>
                 </li>
                 <li class="resource channel-naver">
-                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="강의 목록 · 밤프콘 · 자료해석 유형별 훈련" href="https://contents.premium.naver.com/psatbamdori/psat/contents?categoryId=18bbd69e340000vib" target="_blank" rel="noopener">강의 목록<span aria-hidden="true" class="out-arrow">↗</span></a><a class="resource-link" aria-label="산포도 풀이 · 밤프콘 · 자료해석 유형별 훈련" href="https://contents.premium.naver.com/psatbamdori/psat/contents/231230154958386nv?categoryId=18bbd69e340000vib" target="_blank" rel="noopener">산포도 풀이<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
-                  <p>예를 들어 산포도 강의에서는 어떤 점부터 살피는지 내 풀이와 비교하세요.</p>
-                </li>
-                <li class="resource channel-blog">
-                  <div class="resource-head"><span class="platform-label">블로그</span><div class="resource-targets"><a class="resource-link" aria-label="2026년 5급 31번 · 블로그 · 자료해석 유형별 훈련" href="https://psat-bamdori.tistory.com/2360" target="_blank" rel="noopener">2026년 5급 31번<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
-                  <p>숙박 요금을 비교할 때 기본 요금에 어떤 비용을 더했는지 짚어 보세요.</p>
+                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="유형별 강의 목록 · 밤프콘 · 자료해석 유형별 훈련" href="https://contents.premium.naver.com/psatbamdori/psat/contents?categoryId=18bbd69e340000vib" target="_blank" rel="noopener">유형별 강의 목록<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
+                  <p>방금 푼 유형의 강의를 찾아 표나 그래프에서 어떤 정보부터 확인했는지 비교하세요.</p>
                 </li>
               </ul>
             </article>
@@ -273,10 +280,6 @@
                   <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="연산·암산 해설 · 밤프콘 · 자료해석 연산·암산 연습" href="https://contents.premium.naver.com/psatbamdori/psat/contents?categoryId=191683e199f0004tj" target="_blank" rel="noopener">연산·암산 해설<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
                   <p>비율과 가중평균 훈련은 같은 회차의 해설로 암산 과정을 점검하세요.</p>
                 </li>
-                <li class="resource channel-blog">
-                  <div class="resource-head"><span class="platform-label">블로그</span><div class="resource-targets"><a class="resource-link" aria-label="2026년 5급 35번 · 블로그 · 자료해석 연산·암산 연습" href="https://psat-bamdori.tistory.com/2364" target="_blank" rel="noopener">2026년 5급 35번<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
-                  <p>지역별 비율을 일일이 나누지 않고 2배를 기준으로 비교해 보세요.</p>
-                </li>
               </ul>
             </article>
             <article class="tile product" data-group="2">
@@ -290,9 +293,22 @@
                   <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="전체 유형별 모음집 · 밤프콘 · 상황판단 유형별 훈련" href="https://contents.premium.naver.com/psatbamdori/psat/contents/260119201410603cz" target="_blank" rel="noopener">전체 유형별 모음집<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
                   <p>배운 유형의 기출만 모아 풀고, 다음 문제에서도 같은 방식으로 시작해 보세요.</p>
                 </li>
-                <li class="resource channel-blog">
-                  <div class="resource-head"><span class="platform-label">블로그</span><div class="resource-targets"><a class="resource-link" aria-label="2026년 5급 4번 · 블로그 · 상황판단 유형별 훈련" href="https://psat-bamdori.tistory.com/2373" target="_blank" rel="noopener">2026년 5급 4번<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
-                  <p>자동차 말소등록 조문에서 누가 신청하고 누가 신고해야 하는지 대조하세요.</p>
+              </ul>
+            </article>
+            <article class="tile product" data-group="2">
+              <div class="course-name"><h4>연도별 해설</h4><span>상황판단</span></div>
+              <ul>
+                <li class="resource channel-naver">
+                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="5급 해설 길라잡이 · 밤프콘 · 상황판단 연도별 해설" href="https://contents.premium.naver.com/psatbamdori/psat/contents/250402180850956ao" target="_blank" rel="noopener">5급 해설 길라잡이<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
+                  <p>풀어 본 연도의 해설을 열고, 첫 단서를 어디서 찾았는지 비교하세요.</p>
+                </li>
+                <li class="resource channel-naver">
+                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="7급 해설 길라잡이 · 밤프콘 · 상황판단 연도별 해설" href="https://contents.premium.naver.com/psatbamdori/psat/contents/250402180931980rh" target="_blank" rel="noopener">7급 해설 길라잡이<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
+                  <p>오래 고민한 문항을 골라 어떤 조건을 먼저 확인했는지 짚어 보세요.</p>
+                </li>
+                <li class="resource channel-naver">
+                  <div class="resource-head"><span class="platform-label">밤프콘</span><div class="resource-targets"><a class="resource-link" aria-label="민경채 해설강의 · 밤프콘 · 상황판단 연도별 해설" href="https://contents.premium.naver.com/psatbamdori/psat/contents?categoryId=199ec9565c70002jx" target="_blank" rel="noopener">민경채 해설강의<span aria-hidden="true" class="out-arrow">↗</span></a></div></div>
+                  <p>해당 연도의 강의를 보며 문제를 읽고 필기한 순서를 되짚어 보세요.</p>
                 </li>
               </ul>
             </article>

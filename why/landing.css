@@ -729,10 +729,6 @@ button,a{-webkit-tap-highlight-color:transparent}
   .source-link small{font-size:.74rem;padding:2px 6px;margin-left:0}
 }
 
-/* Align each subject with the edges of the row on wide displays. */
-@media(min-width:1071px){
-  #catalog-list{grid-template-columns:repeat(6,var(--card-w)) repeat(2,calc((100% - var(--gap)) / 2))}
-}
 @media(min-width:761px) and (max-width:1070px){
   #catalog-list{grid-auto-columns:calc((100% - var(--gap)) / 2)}
 }

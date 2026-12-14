@@ -146,12 +146,6 @@ function followLocation(){
     openItem(id);
   } else if (dialog.open) dialog.close();
 }
-const examples = find('#example');
-examples.addEventListener('toggle', () => {
-  if (examples.open && examples.getBoundingClientRect().bottom > innerHeight) {
-    examples.scrollIntoView({block:'nearest', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-  }
-});
 all('[data-open]').forEach(btn => btn.addEventListener('click', () => {
   const key = btn.dataset.open;
   try {

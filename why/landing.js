@@ -1,6 +1,13 @@
 'use strict';
 const find = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
+// psat-answer 공지의 PSAT 패스와 동일하게 휴대폰에만 모바일 주소를 사용한다.
+const passLink = find('#platforms [data-mobile-href]');
+const ua = navigator.userAgent;
+if (passLink && (/iPhone|iPod|Windows Phone/i.test(ua) || (/Android/i.test(ua) && /Mobile/i.test(ua)))) {
+  passLink.href = passLink.dataset.mobileHref;
+}
+
 const dialog = find('#question');
 const body = find('.question-body');
 const title = find('#question-title');
@@ -180,6 +187,29 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     element.classList.add('waiting');
     observer.observe(element);
   });
+
+  // 긴 지문은 화면 양 끝을 지날 때만 흐려지고, 읽는 동안은 선명하게 둔다.
+  const paper = find('.exam-paper');
+  const header = find('header');
+  const fadePaper = () => {
+    const {top, bottom, height} = paper.getBoundingClientRect();
+    const inset = header.offsetHeight;
+    const range = Math.max(1, Math.min(160, height * .18, (innerHeight - inset) * .18));
+    const edge = Math.min(innerHeight - top, bottom - inset);
+    const opacity = Math.min(1, Math.max(0, edge / range));
+    paper.style.setProperty('--paper-opacity', opacity);
+  };
+  const nearby = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      window.addEventListener('scroll', fadePaper, {passive:true});
+      window.addEventListener('resize', fadePaper);
+    } else {
+      window.removeEventListener('scroll', fadePaper);
+      window.removeEventListener('resize', fadePaper);
+    }
+    fadePaper();
+  }, {rootMargin:'180px 0px'});
+  nearby.observe(paper);
 }
 
 // Each row remains a native, touch-scrollable list even without scripting.

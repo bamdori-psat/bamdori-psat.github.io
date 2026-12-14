@@ -149,7 +149,7 @@ function followLocation(){
 const examples = find('#example');
 examples.addEventListener('toggle', () => {
   if (examples.open && examples.getBoundingClientRect().bottom > innerHeight) {
-    examples.scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    examples.scrollIntoView({block:'nearest', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   }
 });
 all('[data-open]').forEach(btn => btn.addEventListener('click', () => {

@@ -568,7 +568,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   .rail{cursor:grab}
   .rail.dragging,.rail.dragging *{cursor:grabbing;user-select:none}
 }
-.rail.dragging{scroll-snap-type:none}
+.rail.dragging,.rail.sliding{scroll-snap-type:none}
 /* Taegeukgi case study */
 .paper-prompt{font-size:var(--subhead-size);line-height:1.35;letter-spacing:-.035em;text-align:center;margin:clamp(12px,2vw,32px) 0 clamp(22px,2.6vw,38px)}
 .review-note{color:#afb4c0;font-size:.92rem;letter-spacing:-.015em;margin-top:14px;text-align:center}
@@ -622,7 +622,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   margin-inline:calc(-1 * var(--edge));padding-inline:var(--edge);
   grid-auto-columns:100%
 }
-.channel.tile{scroll-snap-align:center;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:0;min-height:clamp(405px,39vw,530px);padding:0;overflow:hidden;isolation:isolate}
+.channel.tile{scroll-snap-align:center;display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:0;min-height:clamp(365px,36vw,490px);padding:0;overflow:hidden;isolation:isolate}
 .channel.channel-naver{--ink:#fff;--copy:#c5e4dd;--tone:#7ff2c2;--press:#112f2b;background:radial-gradient(ellipse at 82% 105%,#219d7d 0,#124a41 36%,transparent 68%),linear-gradient(120deg,#071c1b,#103930)}
 .channel.channel-blog{--ink:#3c211c;--copy:#6a473e;--tone:#ad4015;--press:white;background:radial-gradient(ellipse at 84% 98%,#ff996f 0,#ffceb0 30%,transparent 70%),#fff0e2}
 .channel.channel-pmg{--ink:white;--copy:#d3e1ff;--tone:#abcfff;--press:#10213e;background:radial-gradient(ellipse at 102% 100%,#397be1,#1b407a 40%,transparent 73%),#0c1a35}
@@ -638,15 +638,25 @@ button,a{-webkit-tap-highlight-color:transparent}
 .channel-action{min-height:48px;justify-content:center;text-align:center;border-radius:100px;padding:10px clamp(14px,1.6vw,24px);background:var(--tone);color:var(--press);border:1.5px solid var(--tone)}
 .channel-action+.channel-action{color:var(--ink);background:transparent;border-color:color-mix(in srgb,var(--ink) 53%,transparent)}
 .channel-action:active{filter:brightness(.9)}
-.channel-visual{position:relative;display:grid;align-items:center;justify-items:center;min-width:0;pointer-events:none}
-.screen{border-radius:clamp(28px,3vw,46px);padding:clamp(6px,.67vw,10px);box-shadow:inset 0 0 0 2px #b5b8bc,inset 0 0 0 4px #41434b,0 30px 62px -12px #01131f80,0 10px 20px -6px #01131f55;background:#111218;overflow:hidden}
-.screen img{display:block;width:100%;height:auto;border-radius:clamp(22px,2.35vw,36px)}
-:is(.channel-naver,.channel-blog) .screen{width:63%;transform:rotate(6deg)}
-.channel-blog .screen{transform:rotate(-5deg)}
-.channel-pmg .channel-visual{padding:0 10% 0 6%}
-.channel-pmg .screen{position:relative;overflow:visible;border-radius:16px 16px 3px 3px;padding:8px;box-shadow:inset 0 0 0 2px #8e96a5,0 30px 56px -20px #060d24ad}
-.channel-pmg .screen img{border-radius:10px 10px 1px 1px}
-.channel-pmg .screen::after{content:'';position:absolute;top:100%;left:-5%;width:110%;height:clamp(7px,1.15vw,15px);background:linear-gradient(#d5dae5,#778494);border-radius:2px 2px 24px 24px}
+/* Landscape iPad Pro 13. The enclosure and its 4:3 display have different ratios. */
+.channel-visual{min-width:0;align-self:center;padding:7% 9% 7% 7%;pointer-events:none}
+.channel-visual .screen{
+  position:relative;width:100%;aspect-ratio:2816 / 2155;border-radius:4.1% / 5.36%;
+  background:linear-gradient(140deg,#191b20,#07080a 45%,#111216);
+  box-shadow:inset 0 0 0 1px #b2b5ba,inset 0 0 0 2px #464a51,
+    0 24px 42px -16px #030c1f70,0 7px 12px -6px #030c1f6b
+}
+.channel-visual .screen::before{
+  content:'';position:absolute;left:50%;top:2%;translate:-50% -50%;
+  width:1%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 60% 36%,#354460,#0d1321 40%,#050506 75%);
+  box-shadow:0 0 0 .5px #303237
+}
+.channel-visual .screen img{
+  display:block;position:absolute;left:3%;top:50%;translate:0 -50%;
+  width:94%;height:auto;aspect-ratio:4 / 3;object-fit:contain;
+  border-radius:2.1% / 2.8%;background:#000
+}
 
 
 /* Course cards retain the resource names and platforms on the front. */
@@ -693,11 +703,10 @@ button,a{-webkit-tap-highlight-color:transparent}
   .product:hover .covers{transform:translateY(-4px) scale(1.045)}
 }
 @media(max-width:1070px){
-  .channel.tile{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)}
+  .channel.tile{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)}
   .channel-info{padding:32px 0 32px 34px}
   .channel-action{font-size:.94rem;padding:9px 12px;min-height:44px}
-  :is(.channel-naver,.channel-blog) .screen{width:min(75%,248px)}
-  .channel-pmg .channel-visual{padding:0 9% 0 6%}
+  .channel-visual{padding-inline:6% 8%}
   .subject-jumps button{padding-inline:14px}
 }
 @media(max-width:760px){
@@ -713,11 +722,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   .channel-info p{line-height:1.52;margin:14px 0 20px}
   .channel-actions{margin-top:auto;display:grid;grid-template-columns:auto auto;gap:6px}
   .channel-action{padding:9px 4px;font-size:clamp(.86rem,3.9vw,1rem)}
-  .channel-visual{height:clamp(218px,60vw,290px);margin-top:6px}
-  :is(.channel-naver,.channel-blog) .screen{position:absolute;top:12%;width:67%}
-  .channel-pmg .channel-visual{padding:0 9%}
-  .channel-pmg .screen{padding:6px;border-radius:12px 12px 3px 3px}
-  .channel-pmg .screen img{border-radius:7px 7px 1px 1px}
+  .channel-visual{width:100%;padding:clamp(22px,6vw,30px) 6% 8%}
   .resource-head,.resource-targets{gap:2px 8px}
   .platform-label{font-size:.82rem}
 }

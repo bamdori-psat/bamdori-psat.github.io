@@ -273,14 +273,16 @@ all('.carousel').forEach(section => {
   const toggle = section.querySelector('.layout-toggle');
   const tools = section.querySelector('.slide-tools');
   let expanded = false, saved = 0, offsets = [];
+  let animation = 0, destination = null;
   const left = () => Math.min(max,Math.max(0,rail.scrollLeft));
   const update = () => {
     scheduled = false;
     if (expanded) return;
     const x = left();
     const atEnd = max - x < 2;
-    previous.disabled = x < 2;
-    next.disabled = atEnd;
+    // A second click during a slide should start from the requested card.
+    previous.disabled = (destination ?? x) < 2;
+    next.disabled = max - (destination ?? x) < 2;
     meter.style.transform = 'scaleX(' + ((x + rail.clientWidth)/rail.scrollWidth) + ')';
     const first = offsets.findIndex(center => center > x);
     const last = offsets.filter(center => center < x + rail.clientWidth).length;
@@ -293,20 +295,61 @@ all('.carousel').forEach(section => {
     }
   };
   const startOf = card => card.offsetLeft - cards[0].offsetLeft;
+  const stopSlide = () => {
+    if (destination === null) return;
+    cancelAnimationFrame(animation);
+    destination = null;
+    rail.classList.remove('sliding');
+    update();
+  };
   const measure = () => {
     if (expanded) return;
+    stopSlide();
     offsets = cards.map(card => card.offsetLeft + card.offsetWidth / 2);
     max = Math.max(0,rail.scrollWidth - rail.clientWidth);
     stops = [...new Set(cards.map(card => Math.min(max,startOf(card))))];
     update();
   };
-  const go = x => rail.scrollTo({left:x,behavior:reduce.matches?'instant':'smooth'});
+  // Native smooth scrolling may be disabled on desktop. Only animate explicit
+  // moves, and suspend scroll snap until the final frame has landed.
+  const go = x => {
+    if (expanded) return;
+    const from = left();
+    const to = Math.min(max,Math.max(0,x));
+    if (reduce.matches || Math.abs(to-from)<2) {
+      stopSlide();
+      rail.scrollLeft = to;
+      update();
+      return;
+    }
+    cancelAnimationFrame(animation);
+    rail.classList.add('sliding');
+    destination = to;
+    update();
+    const duration = Math.min(520, 320 + Math.abs(to-from)*.12);
+    let start;
+    const tick = now => {
+      start ??= now;
+      const t = Math.min(1,(now-start)/duration);
+      const eased = t*t*(3-2*t);
+      rail.scrollLeft = from + (to-from)*eased;
+      if (t<1) animation = requestAnimationFrame(tick);
+      else stopSlide();
+    };
+    animation = requestAnimationFrame(tick);
+  };
+  rail.addEventListener('wheel',stopSlide,{passive:true});
+  rail.addEventListener('pointerdown',stopSlide,{passive:true});
+  reduce.addEventListener('change',() => {
+    if (reduce.matches && destination !== null) go(destination);
+  });
   const move = step => {
-    const x = left();
+    const x = destination ?? left();
     go(step > 0 ? stops.find(stop => stop > x + 2) ?? max :
       [...stops].reverse().find(stop => stop < x - 2) ?? 0);
   };
   toggle?.addEventListener('click', () => {
+    stopSlide();
     if (!expanded) saved = Math.max(0, offsets.findIndex(center => center > left()));
     expanded = !expanded;
     const top = section.getBoundingClientRect().top;
@@ -380,8 +423,8 @@ all('.carousel').forEach(section => {
     if (dest === nearest(start) && Math.abs(x-start)>40) {
       dest = stops[stops.indexOf(dest)+Math.sign(x-start)] ?? dest;
     }
-    rail.classList.remove('dragging');
     go(dest);
+    rail.classList.remove('dragging');
   };
   rail.addEventListener('pointerup',release);
   rail.addEventListener('pointercancel',release);

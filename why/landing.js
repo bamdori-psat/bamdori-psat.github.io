@@ -16,8 +16,6 @@ const statusLine = find('#status');
 const swap = find('#swap');
 const retry = find('#retry');
 const more = find('.check [data-close]');
-const sets = all('.topics');
-const areaButtons = all('[data-area]');
 const articles = all('[data-key]');
 let active, choice, graded, examScroll, reviewScroll;
 const initial = () => {
@@ -39,21 +37,9 @@ const initial = () => {
   body.scrollTop = 0;
   if (dialog.open) title.focus({preventScroll:true});
 };
-function selectArea(index, adjust = false) {
-  find('#step-two').hidden = false;
-  areaButtons.forEach((btn,i) => {
-    btn.setAttribute('aria-pressed', String(index === i));
-    sets[i].hidden = index !== i;
-  });
-  if (adjust && sets[index].getBoundingClientRect().bottom > innerHeight - 24) {
-    find('.picker').scrollIntoView({block:'nearest'});
-  }
-}
-areaButtons.forEach((btn,i) => btn.addEventListener('click', () => selectArea(i,true)));
 function openItem(key) {
   active = articles.find(item => item.dataset.key === key);
   if (!active) return;
-  selectArea(Number(find('[data-open="'+key+'"]').parentElement.id.split('-')[1]));
   articles.forEach(item => item.hidden = item !== active);
   initial();
   if (!dialog.open) dialog.showModal();
@@ -130,6 +116,8 @@ if (typeof courseSheet.showModal === 'function') {
       showCourse(id);
     });
   });
+  // Keep saved links to the former argument card usable.
+  courses.set('course-argument', courses.get('course-logic'));
   find('#sheet-close').addEventListener('click', closeCourse);
   courseSheet.addEventListener('cancel', e => { e.preventDefault(); closeCourse(); });
   courseSheet.addEventListener('click', e => {
@@ -158,6 +146,12 @@ function followLocation(){
     openItem(id);
   } else if (dialog.open) dialog.close();
 }
+const examples = find('#example');
+examples.addEventListener('toggle', () => {
+  if (examples.open && examples.getBoundingClientRect().bottom > innerHeight) {
+    examples.scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  }
+});
 all('[data-open]').forEach(btn => btn.addEventListener('click', () => {
   const key = btn.dataset.open;
   try {

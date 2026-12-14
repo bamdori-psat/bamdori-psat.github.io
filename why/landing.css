@@ -24,6 +24,7 @@ nav{height:calc(var(--nav) - 1px);gap:36px}
 .hero{position:relative;overflow:clip}
 .hero-inner{min-height:clamp(610px,100svh - var(--nav),990px);display:flex;align-items:center;position:relative;padding-bottom:3vh}
 .intro{position:relative;z-index:1}
+.hero-rank{display:block;margin-bottom:clamp(14px,1.3vw,20px);color:#91cbff;font-size:clamp(.94rem,1.44vw,1.28rem);font-weight:700;line-height:1.3;letter-spacing:-.02em}
 h1,h2,h3{line-height:1.14;text-wrap:balance}
 h1{font-weight:800;font-size:clamp(3.5rem,6.55vw,5.85rem);letter-spacing:-.057em;word-spacing:.045em}
 h1 span{background:linear-gradient(102deg,#b1e1ff 0%,#67afff 39%,#3379ff 86%);background-clip:text;-webkit-background-clip:text;color:transparent}
@@ -210,7 +211,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(8px)}
 }
 
 /* Biography and reviews */
-.voices .wrap{border-top:1px solid #2c2c32;max-width:1090px;padding:clamp(68px,7vw,114px) 0}
+.voices .wrap{max-width:1090px;padding:clamp(68px,7vw,114px) 0}
 .profile,.blog .wrap,.difference .wrap{display:grid;align-items:center;gap:9%}
 .profile{grid-template-columns:1.7fr 1fr}
 .profile h2,.difference h2{font-size:clamp(2.1rem,3.95vw,3.7rem)}
@@ -293,7 +294,6 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(8px)}
 h1{letter-spacing:calc(-.057em + 1.25pt)}
 main h2{letter-spacing:calc(-.055em + 1pt)}
 .intro p{margin-bottom:0}
-.voices .wrap{padding-top:clamp(42px,5vw,74px)}
 @media(prefers-reduced-motion:no-preference){
   .art img.nut{animation:emerge 1s .15s both}
   @keyframes emerge{from{opacity:0;translate:0 22%}to{opacity:1;translate:0 0}}
@@ -302,7 +302,6 @@ main h2{letter-spacing:calc(-.055em + 1pt)}
   .hero-inner{min-height:0;padding:clamp(42px,6.5svh,70px) 0 42px}
   .art{position:relative;width:min(93%,42svh,405px);right:auto;top:auto;margin:0 auto -4%}
   h1{font-size:clamp(2.35rem,11.3vw,4.6rem)}
-  .voices .wrap{padding-top:40px}
 }
 .example .wrap{max-width:920px}
 .example .choice-intro{margin-top:16px}
@@ -623,7 +622,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 /* Subject cards */
 .catalog{background:#f5f6f9;padding-bottom:clamp(64px,7vw,114px)}
-.catalog .wrap{max-width:1120px;padding-top:clamp(68px,7.5vw,112px);border-top:1px solid #dfe3eb}
+.catalog .wrap{max-width:1120px;padding-top:clamp(68px,7.5vw,112px)}
 .catalog h2{font-size:clamp(2.35rem,4.24vw,4.1rem);line-height:1.23}
 .catalog-intro{display:grid;grid-template-columns:1.25fr 1fr;gap:6%;margin-top:clamp(22px,3vw,38px);color:#454d5b}
 .catalog-intro p{font-size:clamp(1.07rem,1.4vw,1.28rem);line-height:1.68;text-wrap:pretty}

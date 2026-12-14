@@ -23,14 +23,17 @@
   <title>PSAT 공부, 왜 밤도리인가? — 밤도리 PSAT</title>
   <link rel="icon" type="image/svg+xml" href="chestnut.svg">
   <link rel="preload" href="book.webp" as="image">
-  <link rel="stylesheet" href="landing.css?v=15ab584bc2bf">
-  <script src="landing.js?v=e09781f52a9a" defer></script>
+  <link rel="stylesheet" href="landing.css?v=3545e6e319d5">
+  <script src="landing.js?v=37f2f2790247" defer></script>
 </head>
 <body id="top">
   <header>
     <nav class="wrap" aria-label="주요 메뉴">
       <a class="brand" href="#top"><img class="mark" src="chestnut.svg" width="30" height="29" alt="">밤도리 PSAT</a>
-      <a class="nav-action" href="https://bamdori-psat.github.io/guide/" target="_blank" rel="noopener">채널 이용안내</a>
+      <div class="nav-actions">
+        <button type="button" class="nav-action nav-contact" id="contact-open" aria-haspopup="dialog" aria-controls="contact">문의하기</button>
+        <a class="nav-action" href="https://bamdori-psat.github.io/guide/" target="_blank" rel="noopener">채널 이용안내</a>
+      </div>
     </nav>
   </header>
   <main>
@@ -596,10 +599,35 @@
       </div>
     </section>
   </main>
+  <dialog class="light" id="contact" aria-labelledby="contact-title">
+    <div class="sheet-heading">
+      <h2 id="contact-title">문의하기</h2>
+      <button autofocus type="button" class="sheet-close" aria-label="문의하기 닫기"></button>
+    </div>
+    <div class="contact-list">
+      <a href="mailto:zoloalfram@gmail.com">
+        <svg class="contact-icon email" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6.5 8.5 6.4 8.5-6.4"/></svg>
+        <span><small>이메일</small>zoloalfram@gmail.com</span>
+      </a>
+      <a href="https://www.instagram.com/psat_bamdori/" target="_blank" rel="noopener">
+        <svg class="contact-icon insta" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.45" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg>
+        <span><small>Instagram</small>@psat_bamdori</span>
+      </a>
+      <a href="https://open.kakao.com/me/psat_bamdori" target="_blank" rel="noopener">
+        <svg class="contact-icon profile" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 10.9c0 4.2-4.2 7.6-9.5 7.6l-1.9-.14-5.5 3 1.55-4.47c-2.28-1.41-3.65-3.6-3.65-6C2.5 6.6 6.8 3.3 12 3.3s9.5 3.3 9.5 7.6Z"/></svg>
+        <span><small>카카오톡</small>오픈프로필 바로가기</span>
+      </a>
+      <a href="https://open.kakao.com/o/g5HCfeii" target="_blank" rel="noopener">
+        <svg class="contact-icon room" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 10.9c0 4.2-4.2 7.6-9.5 7.6l-1.9-.14-5.5 3 1.55-4.47c-2.28-1.41-3.65-3.6-3.65-6C2.5 6.6 6.8 3.3 12 3.3s9.5 3.3 9.5 7.6Z"/><path d="M9.7 9a2.32 2.32 0 0 1 4.6.3c0 1.8-2.3 1.8-2.3 3.1m0 2.4v.1"/></svg>
+        <span><small>카카오톡</small>질문톡방 입장하기</span>
+      </a>
+    </div>
+  </dialog>
+
   <dialog class="light" id="course-sheet" aria-labelledby="sheet-subject sheet-title">
     <div class="sheet-heading">
       <div><p id="sheet-subject"></p><h2 id="sheet-title"></h2></div>
-      <button autofocus type="button" id="sheet-close" aria-label="학습 자료 닫기"></button>
+      <button autofocus type="button" id="sheet-close" class="sheet-close" aria-label="학습 자료 닫기"></button>
     </div>
     <div id="sheet-resources"></div>
   </dialog>

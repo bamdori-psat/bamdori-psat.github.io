@@ -1,5 +1,5 @@
 @font-face{font-family:Bam;src:url(text.woff2?v=0203c98c8021) format("woff2");font-weight:400 550;font-display:swap}
-@font-face{font-family:Bam;src:url(bold.woff2?v=0319e6aa8ccc) format("woff2");font-weight:551 740;font-display:swap}
+@font-face{font-family:Bam;src:url(bold.woff2?v=c269bdd5cc46) format("woff2");font-weight:551 740;font-display:swap}
 @font-face{font-family:Bam;src:url(display.woff2) format("woff2");font-weight:741 950;font-display:swap}
 *{box-sizing:border-box;margin:0}
 :root{--blue:#1466f6;--nav:76px;--gutter:7vw;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:var(--nav)}
@@ -677,14 +677,14 @@ button,a{-webkit-tap-highlight-color:transparent}
 .covers.with-video img+img{width:46%;left:51%;top:19%;transform:rotate(7deg)}
 .course-footer{display:flex;align-items:center;gap:6px;margin-top:3px}
 .platform-label{background:var(--tint);color:var(--accent);border-radius:7px;padding:5px 8px;font-size:.89rem;line-height:1.2;font-weight:680;white-space:nowrap}
-.course-open,#sheet-close{display:grid;place-items:center;background:#edf0f4;color:#424956;margin-left:auto;border-radius:50%;width:42px;height:42px;flex:none}
-.course-open:before,#sheet-close:before{content:'';width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/100% 2.5px no-repeat,linear-gradient(currentColor,currentColor) center/2.5px 100% no-repeat}
+.course-open,.sheet-close{display:grid;place-items:center;background:#edf0f4;color:#424956;margin-left:auto;border-radius:50%;width:42px;height:42px;flex:none}
+.course-open:before,.sheet-close:before{content:'';width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/100% 2.5px no-repeat,linear-gradient(currentColor,currentColor) center/2.5px 100% no-repeat}
 .course-open:after{content:'';position:absolute;inset:0;border-radius:clamp(22px,2.3vw,34px)}
-#sheet-close:before{transform:rotate(45deg)}
+.sheet-close:before{transform:rotate(45deg)}
 /* Course links use the same subject colors as the guide's learning path. */
-#course-sheet{width:min(630px,94vw);height:fit-content;max-height:90dvh;border-radius:26px;overflow:hidden;--inset:clamp(19px,4.8vw,34px)}
+#course-sheet,#contact{width:min(630px,94vw);height:fit-content;max-height:90dvh;border-radius:26px;overflow:hidden;--inset:clamp(19px,4.8vw,34px)}
 .sheet-heading{display:flex;align-items:center;flex-shrink:0;gap:16px;padding:24px var(--inset) 20px;border-bottom:1px solid #e4e8ef}
-#sheet-title{font-size:clamp(1.55rem,4vw,2.1rem);letter-spacing:-.04em;margin-top:5px;line-height:1.2}
+#sheet-title,#contact-title{font-size:clamp(1.55rem,4vw,2.1rem);letter-spacing:-.04em;margin-top:5px;line-height:1.2}
 #sheet-resources{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 var(--inset)}
 .course-panel{padding-block:22px 30px;text-align:left}
 .course-panel .course-subtitle{font-size:var(--detail-size);line-height:1.52;letter-spacing:-.03em;font-weight:700;color:#222833;text-wrap:pretty;overflow-wrap:anywhere;margin:0 0 24px}
@@ -733,7 +733,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   .ord-set{gap:6px}
 }
 @media(max-width:570px) and (max-height:655px){
-  #course-sheet{max-height:95dvh}
+  #course-sheet,#contact{max-height:95dvh}
   .sheet-heading{padding-block:10px}
   .course-panel{padding-block:12px 14px}
   .course-panel .course-subtitle{margin-bottom:12px}
@@ -745,7 +745,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   .subject-jumps button:not([aria-pressed=true]):hover{background:#ffffffaa}
   .channel-action:hover{background:var(--ink);border-color:var(--ink);color:var(--press)}
   .resource-link:hover{background:var(--stroke);border-color:var(--stroke);color:var(--subject)}
-  .course-open:hover,#sheet-close:hover{background:#20232c;color:white}
+  .course-open:hover,.sheet-close:hover{background:#20232c;color:white}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .covers,.course-open,.channel-action{transition:transform .32s,background-color .25s,color .25s}
@@ -834,4 +834,41 @@ button,a{-webkit-tap-highlight-color:transparent}
   .voices-archive.reading-all .rail{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:10px}
   .reading-all .testimony{gap:10px}
   .reading-all .testimony cite{padding-top:8px}
+}
+
+/* Contact shares the header controls and the learning sheet's dialog frame. */
+.nav-actions{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.nav-contact{background:#ffffff12;color:white;box-shadow:inset 0 0 0 1px #ffffff82}
+.nav-contact:hover,.nav-contact:active{background:#ffffff29}
+#contact{width:min(460px,94vw)}
+#contact-title{margin-top:0}
+.contact-list{min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px var(--inset) 12px}
+.contact-list a{display:flex;align-items:center;gap:14px;padding:16px 0;line-height:1.32;font-size:clamp(1rem,2vw,1.14rem);font-weight:700;letter-spacing:-.025em}
+.contact-list a+a{border-top:1px solid #e4e8ef}
+.contact-list a::after{content:'↗';margin-left:auto;color:#687384;font-size:1.13rem}
+.contact-list a:focus-visible{border-radius:10px;outline-offset:1px}
+.contact-list a:is(:hover,:focus-visible,:active),.contact-list a:is(:hover,:focus-visible,:active)::after{color:#105bd9}
+.contact-list small{display:block;color:#5c6472;font-size:.84rem;letter-spacing:-.01em;margin-bottom:3px}
+.contact-list span{min-width:0;overflow-wrap:anywhere}
+.contact-icon{flex:none;width:44px;height:44px;padding:10px;border-radius:50%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.contact-icon.email{background:#eaf2ff;color:#1865d3}
+.contact-icon.insta{background:#ffedf5;color:#c32870}
+.contact-icon.profile{background:#fff2c2;color:#775800}
+.contact-icon.room{background:#ddf6ef;color:#0b735d}
+@media(max-width:760px){
+  .nav-actions{gap:7px}
+  .contact-list a{gap:11px;padding-block:14px}
+  .contact-icon{width:40px;height:40px;padding:9px}
+}
+@media(max-width:400px){
+  header nav{gap:8px}
+  header .nav-action{padding-inline:11px}
+}
+@media(max-width:355px){
+  header nav.wrap{width:93%}
+  header .nav-action{padding-inline:9px}
+  .nav-actions{gap:5px}
+  header .mark{width:24px;height:auto}
+  .contact-list a{gap:8px}
+  .contact-icon{width:36px;height:36px;padding:7px}
 }

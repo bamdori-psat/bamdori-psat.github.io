@@ -128,8 +128,40 @@ if (typeof courseSheet.showModal === 'function') {
   });
 }
 
+const contact = find('#contact');
+const contactButton = find('#contact-open');
+function openContact() {
+  if (contact.open) return;
+  contact.showModal();
+  contact.querySelector('.contact-list').scrollTop = 0;
+}
+function closeContact() {
+  contact.close();
+  if (history.state?.contact) history.back();
+  else if (location.hash === '#contact') history.replaceState(null, '', location.href.split('#')[0]);
+}
+contactButton.addEventListener('click', () => {
+  try { history.pushState({contact:true}, '', '#contact'); } catch { /* Local preview */ }
+  openContact();
+});
+contact.querySelector('.sheet-close').addEventListener('click', closeContact);
+contact.addEventListener('cancel', event => { event.preventDefault(); closeContact(); });
+contact.addEventListener('click', event => {
+  if (event.target !== contact) return;
+  const rect = contact.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeContact();
+});
+
 function followLocation(){
   const id = location.hash.slice(1);
+  if (id === 'contact') {
+    if (courseSheet.open) courseSheet.close();
+    if (dialog.open) dialog.close();
+    if (certificate.open) certificate.close();
+    openContact();
+    return;
+  }
+  if (contact.open) contact.close();
   if (courses.has(id)) {
     if (dialog.open) dialog.close();
     if (certificate.open) certificate.close();

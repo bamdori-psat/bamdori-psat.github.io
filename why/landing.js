@@ -98,8 +98,56 @@ certificate.addEventListener('click', event => {
   if (event.target === certificate) closeCertificate();
 });
 
+// The reading links stay in their original cards when scripting is unavailable.
+const courseSheet = find('#course-sheet');
+const courseList = find('#sheet-resources');
+const courses = new Map();
+function showCourse(id) {
+  const {panel, subject, heading} = courses.get(id);
+  find('#sheet-subject').textContent = subject;
+  find('#sheet-title').textContent = heading;
+  for (const item of courseList.children) item.hidden = item !== panel;
+  if (!courseSheet.open) courseSheet.showModal();
+  courseList.scrollTop = 0;
+}
+function closeCourse() {
+  courseSheet.close();
+  if (history.state?.course === location.hash.slice(1)) history.back();
+  else if (courses.has(location.hash.slice(1))) location.replace('#courses-title');
+}
+if (typeof courseSheet.showModal === 'function') {
+  all('.course-open').forEach(button => {
+    const id = button.dataset.course;
+    const tile = button.closest('.product');
+    const panel = tile.querySelector('ul');
+    courses.set(id, {panel, subject:tile.querySelector('.course-name span').textContent,
+      heading:tile.querySelector('h4').textContent});
+    courseList.appendChild(panel);
+    button.hidden = false;
+    button.addEventListener('click', event => {
+      if (event.defaultPrevented) return;
+      try { history.pushState({course:id}, '', '#' + id); } catch { /* Local preview */ }
+      showCourse(id);
+    });
+  });
+  find('#sheet-close').addEventListener('click', closeCourse);
+  courseSheet.addEventListener('cancel', e => { e.preventDefault(); closeCourse(); });
+  courseSheet.addEventListener('click', e => {
+    if (e.target !== courseSheet) return;
+    const r = courseSheet.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeCourse();
+  });
+}
+
 function followLocation(){
   const id = location.hash.slice(1);
+  if (courses.has(id)) {
+    if (dialog.open) dialog.close();
+    if (certificate.open) certificate.close();
+    showCourse(id);
+    return;
+  }
+  if (courseSheet.open) courseSheet.close();
   if (id === 'certificate') {
     if (dialog.open) dialog.close();
     openCertificate();
@@ -244,11 +292,12 @@ all('.carousel').forEach(section => {
       if (feedback.textContent !== message) feedback.textContent = message;
     }
   };
+  const startOf = card => card.offsetLeft - cards[0].offsetLeft;
   const measure = () => {
     if (expanded) return;
     offsets = cards.map(card => card.offsetLeft + card.offsetWidth / 2);
     max = Math.max(0,rail.scrollWidth - rail.clientWidth);
-    stops = [...new Set(cards.map(card => Math.min(max,card.offsetLeft)))];
+    stops = [...new Set(cards.map(card => Math.min(max,startOf(card))))];
     update();
   };
   const go = x => rail.scrollTo({left:x,behavior:reduce.matches?'instant':'smooth'});
@@ -279,21 +328,21 @@ all('.carousel').forEach(section => {
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
   jumps.forEach(button => button.addEventListener('click', () => {
-    go(Math.min(max, cards[Number(button.dataset.jump)].offsetLeft));
+    go(Math.min(max, startOf(cards[Number(button.dataset.jump)])));
   }));
   rail.addEventListener('keydown', e => {
     if (expanded || e.ctrlKey || e.metaKey || e.altKey) return;
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
     e.preventDefault();
-    const card = e.target.closest('.product');
+    const card = e.target.closest('.product,.channel');
     if (card) {
       const i = cards.indexOf(card);
       const idx = e.key === 'Home' ? 0 : e.key === 'End' ? cards.length-1 : i + (e.key === 'ArrowLeft'?-1:1);
       if (cards[idx]) {
-        const links = [...cards[idx].querySelectorAll('a')];
-        const rank = [...card.querySelectorAll('a')].indexOf(e.target.closest('a'));
-        (links[Math.min(links.length-1,rank)] || links[0]).focus({preventScroll:true});
-        go(Math.min(max,cards[idx].offsetLeft));
+        const links = [...cards[idx].querySelectorAll('a,.course-open')];
+        const rank = [...card.querySelectorAll('a,.course-open')].indexOf(e.target.closest('a,.course-open'));
+        (links[Math.min(links.length-1,rank)] || links[0])?.focus({preventScroll:true});
+        go(Math.min(max,startOf(cards[idx])));
       }
     } else if (e.key === 'Home' || e.key === 'End') go(e.key==='Home'?0:max);
     else move(e.key === 'ArrowLeft' ? -1 : 1);

@@ -26,6 +26,7 @@ const initial = () => {
   statusLine.hidden = submit.hidden = false;
   submit.disabled = true;
   statusLine.textContent = '답을 선택하세요';
+  dialog.classList.remove('comparing');
   active.querySelector('.exam').hidden = false;
   active.querySelector('.review').hidden = true;
   active.querySelectorAll('[data-answer]').forEach(btn => {
@@ -183,6 +184,7 @@ function toggleView() {
   const showReview = review.hidden;
   if (showReview) examScroll = body.scrollTop;
   else reviewScroll = body.scrollTop;
+  dialog.classList.toggle('comparing', showReview && review.classList.contains('comparison-review'));
   review.hidden = !showReview;
   exam.hidden = showReview;
   swap.textContent = showReview ? '문제 다시 보기' : '풀이 비교 보기';

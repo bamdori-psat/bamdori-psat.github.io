@@ -115,6 +115,7 @@ if (typeof courseSheet.showModal === 'function') {
       if (event.defaultPrevented) return;
       try { history.pushState({course:id}, '', '#' + id); } catch { /* Local preview */ }
       showCourse(id);
+      if (courseSheet.open) window.whyEvent?.('why_card_' + id.slice('course-'.length));
     });
   });
   // Keep saved links to the former argument card usable.
@@ -143,6 +144,11 @@ function closeContact() {
 contactButton.addEventListener('click', () => {
   try { history.pushState({contact:true}, '', '#contact'); } catch { /* Local preview */ }
   openContact();
+  if (contact.open) window.whyEvent?.('why_header_contact');
+});
+const results = find('#records details');
+results?.addEventListener('toggle', () => {
+  if (results.open) window.whyEvent?.('why_scores_open');
 });
 contact.querySelector('.sheet-close').addEventListener('click', closeContact);
 contact.addEventListener('cancel', event => { event.preventDefault(); closeContact(); });
@@ -297,6 +303,57 @@ all('.carousel').forEach(section => {
   let expanded = false, saved = 0, offsets = [];
   let animation = 0, destination = null;
   const left = () => Math.min(max,Math.max(0,rail.scrollLeft));
+  // Track only the three bottom review rows. Native scrolling produces many
+  // frames per gesture, and snap-back should not count as viewing another card.
+  const archive = section.matches('#stories .voices-archive');
+  const nearest = offset => stops.reduce((a,b) => Math.abs(b-offset)<Math.abs(a-offset)?b:a, 0);
+  const reviewMove = (from, to, method) => {
+    if (!archive || expanded || Math.abs(to - from) < 2) return;
+    window.whyEvent?.('why_review_move', {
+      why_row: rail.id.slice('stories-'.length), why_method: method,
+      why_direction: to > from ? 'next' : 'previous'
+    });
+  };
+  let gesture = null, settleTimer, touching = false, lastPosition = 0;
+  const clearGesture = () => {
+    clearTimeout(settleTimer);
+    gesture = null;
+    lastPosition = left();
+  };
+  if (archive) {
+    const finish = () => {
+      if (!gesture || touching) return;
+      if (destination === null) reviewMove(gesture.from, nearest(left()), 'scroll');
+      clearGesture();
+    };
+    const settle = () => {
+      clearTimeout(settleTimer);
+      if (gesture && !touching) settleTimer = setTimeout(finish, 300);
+    };
+    rail.addEventListener('touchstart', () => {
+      finish();
+      touching = true;
+      if (!expanded) gesture = {from:nearest(left())};
+    }, {passive:true});
+    const touchEnd = e => {
+      touching = e.touches.length > 0;
+      settle();
+    };
+    rail.addEventListener('touchend', touchEnd, {passive:true});
+    rail.addEventListener('touchcancel', touchEnd, {passive:true});
+    rail.addEventListener('wheel', e => {
+      if (expanded || (!e.deltaX && !e.shiftKey)) return;
+      // In a passive wheel listener Chrome can already expose the destination.
+      // Use the position committed by the preceding scroll, not this wheel delta.
+      gesture ??= {from:nearest(lastPosition)};
+      settle();
+    }, {passive:true});
+    rail.addEventListener('scroll', () => {
+      if (!gesture) lastPosition = left();
+      else settle();
+    }, {passive:true});
+    rail.addEventListener('scrollend', finish);
+  }
   const update = () => {
     scheduled = false;
     if (expanded) return;
@@ -325,6 +382,7 @@ all('.carousel').forEach(section => {
     update();
   };
   const measure = () => {
+    clearGesture();
     if (expanded) return;
     stopSlide();
     offsets = cards.map(card => card.offsetLeft + card.offsetWidth / 2);
@@ -335,6 +393,7 @@ all('.carousel').forEach(section => {
   // Native smooth scrolling may be disabled on desktop. Only animate explicit
   // moves, and suspend scroll snap until the final frame has landed.
   const go = x => {
+    clearGesture();
     if (expanded) return;
     const from = left();
     const to = Math.min(max,Math.max(0,x));
@@ -365,12 +424,15 @@ all('.carousel').forEach(section => {
   reduce.addEventListener('change',() => {
     if (reduce.matches && destination !== null) go(destination);
   });
-  const move = step => {
+  const move = (step, method = 'keyboard') => {
     const x = destination ?? left();
-    go(step > 0 ? stops.find(stop => stop > x + 2) ?? max :
-      [...stops].reverse().find(stop => stop < x - 2) ?? 0);
+    const target = step > 0 ? stops.find(stop => stop > x + 2) ?? max :
+      [...stops].reverse().find(stop => stop < x - 2) ?? 0;
+    go(target);
+    reviewMove(x, target, method);
   };
   toggle?.addEventListener('click', () => {
+    clearGesture();
     stopSlide();
     if (!expanded) saved = Math.max(0, offsets.findIndex(center => center > left()));
     expanded = !expanded;
@@ -390,8 +452,8 @@ all('.carousel').forEach(section => {
     }
     if (pinned) section.scrollIntoView({block:'start',behavior:'instant'});
   });
-  previous.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
+  previous.addEventListener('click', () => move(-1, 'arrow'));
+  next.addEventListener('click', () => move(1, 'arrow'));
   jumps.forEach(button => button.addEventListener('click', () => {
     go(Math.min(max, startOf(cards[Number(button.dataset.jump)])));
   }));
@@ -409,7 +471,12 @@ all('.carousel').forEach(section => {
         (links[Math.min(links.length-1,rank)] || links[0])?.focus({preventScroll:true});
         go(Math.min(max,startOf(cards[idx])));
       }
-    } else if (e.key === 'Home' || e.key === 'End') go(e.key==='Home'?0:max);
+    } else if (e.key === 'Home' || e.key === 'End') {
+      const x = destination ?? left();
+      const target = e.key === 'Home' ? 0 : max;
+      go(target);
+      reviewMove(x, target, 'keyboard');
+    }
     else move(e.key === 'ArrowLeft' ? -1 : 1);
   });
   rail.addEventListener('scroll', () => {
@@ -440,12 +507,12 @@ all('.carousel').forEach(section => {
     drag = null;
     if (!dragged) return;
     const x = left();
-    const nearest = offset => stops.reduce((a,b) => Math.abs(b-offset)<Math.abs(a-offset)?b:a);
     let dest = nearest(x);
     if (dest === nearest(start) && Math.abs(x-start)>40) {
       dest = stops[stops.indexOf(dest)+Math.sign(x-start)] ?? dest;
     }
     go(dest);
+    reviewMove(nearest(start), dest, 'drag');
     rail.classList.remove('dragging');
   };
   rail.addEventListener('pointerup',release);
